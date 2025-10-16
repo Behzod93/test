@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Ismlar ro‘yxati va Random Tanlash</title>
+  <style>
+ body{
+    background-color: rgb(211, 203, 203);
+    overflow: hidden;
+}
+i{
+    position: absolute;
+    width: 15px;
+    height: 25px;
+    background-color: red;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: animate 4s linear forwards;    
+}
+@keyframes animate {
+    0%{
+        opacity: 3;
+        transform: translate(1115, 1115);
+    }
+    25%{
+        opacity: 10;
+        transform: translate(1115, 1115);
+    }
+    50%{
+        opacity: 10;
+        transform: translate(1115, 1115);
+    }
+    75%{
+        opacity: 10;
+        transform: translate(1115, 1115);
+    }
+    100%{
+        opacity: 10;
+        transform: translate(var(---x), var(---y));
+    }
+}
+  </style>
+</head>
+<body>
+  <h2>Ismlar ro‘yxatini kiriting (vergul bilan):</h2>
+  <input 
+  type="text" 
+  id="ismInput" 
+  placeholder="Masalan: Ali, Vali, Guli,Qani" 
+  style="
+    width: 90%; 
+    padding: 30px; 
+    font-size: 45px; 
+    border: 3px solid blue; 
+    border-radius: 15px; 
+    text-align: center;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.3);
+  ">
+
+  <br><br>
+  <button onclick="chiqar()" style="padding: 25px 350px; font-size: 50px;" >Chiqarish</button>
+  
+  <p><h2>Kiritilgan ismlar:</h2></p>
+  <ul id="natija"></ul>
+  
+  <p id="countdown" style="font-size: 40px; color:red;"></p>
+  <p id="randomNatija" style="font-size: 35px; color:blue;"></p>
+
+  <!-- Musiqa faylini ulash -->
+  <audio id="musiqa" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <script>
+    function chiqar() {
+      const inputQiymat = document.getElementById("ismInput").value;
+      const ismlar = inputQiymat.split(",").map(ism => ism.trim()).filter(ism => ism !== "");
+
+      const natija = document.getElementById("natija");
+      const randomNatija = document.getElementById("randomNatija");
+      const countdownEl = document.getElementById("countdown");
+      const musiqa = document.getElementById("musiqa");
+
+      natija.innerHTML = "";
+      randomNatija.innerHTML = "";
+      countdownEl.innerHTML = "";
+
+      if (ismlar.length === 0) {
+        natija.innerHTML = "<li>⚠️ Iltimos, kamida bitta ism kiriting!</li>";
+        return;
+      }
+
+      // Hamma ismlarni chiqarish
+      ismlar.forEach(ism => {
+        const li = document.createElement("li");
+        li.textContent = ism;
+        natija.appendChild(li);
+      });
+
+      // Musiqa ijro etish
+      musiqa.currentTime = 0;
+      musiqa.play();
+
+      // 5 soniya sanash
+      let vaqt = 5;
+      countdownEl.innerText = "⏳ " + vaqt + " soniya qoldi...";
+      const interval = setInterval(() => {
+        vaqt--;
+        if (vaqt > 0) {
+          countdownEl.innerText = "⏳ " + vaqt + " soniya qoldi...";
+        } else {
+          clearInterval(interval);
+          musiqa.pause(); // 5 soniyadan keyin musiqa to‘xtaydi
+
+          // Tasodifiy ism tanlash
+          const randomIndex = Math.floor(Math.random() * ismlar.length);
+          const tanlangan = ismlar[randomIndex];
+          countdownEl.innerText = "✅ Tayyor!";
+          randomNatija.innerText = "🎯 Tasodifiy tanlangan ism: " + tanlangan;
+        }
+      }, 1000);
+    }
+  </script>
+  <script>
+    function spark(event){
+        let i = document.createElement('i');
+        i.style.left = (event.pageX)+"px";
+        i.style.top = (event.pageY)+"px";
+        i.style.scale = `${Math.random()*2+1}`;
+        i.style.setProperty('--x', getRandomTransitionValue())
+        i.style.setProperty('--y', getRandomTransitionValue())
+
+        document.body.appendChild(i);
+
+        setTimeout(() => {
+            document.body.removeChild(i);
+        }, 2000)
+    }
+
+    function getRandomTransitionValue(){
+        return `${Math.random()*400-200}px`;
+    }
+
+    document.addEventListener('mousemove', spark);
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=s, initial-scale=1.0">
+    <title>Mouse mover</title>
+    <!-- <link rel="stylesheet" href="main.css"> -->
+    <style>
+body{
+    background-color: black;
+    overflow: hidden;
+}
+i{
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: red;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: animate 9s linear forwards;    
+}
+@keyframes animate {
+    0%{
+        opacity: 3;
+        transform: translate(11000, 11000);
+    }
+    50%{
+        opacity: 5;
+        transform: translate(11000, 11000);
+    }
+    100%{
+        opacity: 4;
+        transform: translate(var(--x), var(--y));
+    }
+}
+    </style>
+</head>
+<body>
+    <script>
+        function spark(event){
+            let i = document.createElement('i');
+            i.style.left = (event.pageX)+"px";
+            i.style.top = (event.pageY)+"px";
+            i.style.scale = `${Math.random()*2+1}`;
+            i.style.setProperty('--x', getRandomTransitionValue())
+            i.style.setProperty('--y', getRandomTransitionValue())
+
+            document.body.appendChild(i);
+
+            setTimeout(() => {
+                document.body.removeChild(i);
+            }, 2000)
+        }
+
+        function getRandomTransitionValue(){
+            return `${Math.random()*400-200}px`;
+        }
+
+        document.addEventListener('mousemove', spark);
+    </script>
+</body>
+</html>
